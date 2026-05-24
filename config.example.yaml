@@ -1,0 +1,24 @@
+# config.example.yaml — скопируйте в config.yaml и впишите свои значения.
+# Реальные ключи и URL в публичный репозиторий не кладите.
+
+seed: 12345
+language: en
+workers: 8
+
+# Нейтральный судья (НЕ участник). Можно любую сильную нейтральную модель.
+grader:
+  base_url: "https://openrouter.ai/api/v1"
+  model: "qwen/qwen3.6-flash"
+  api_key: "${OPENROUTER_KEY}"
+
+systems:
+  # Aletheia: URL и ключ выдаются по запросу (kirill@spell-book.net).
+  - {type: aletheia, name: Aletheia, url: "${ALETHEIA_API_URL}", language: "en"}
+
+  # Сырые модели для сравнения (ваши собственные ключи).
+  - {type: external, name: GPT_5_5,           base_url: "https://openrouter.ai/api/v1", model: "openai/gpt-5.5",             api_key: "${OPENROUTER_KEY}"}
+  - {type: external, name: Claude_Sonnet_4_6, base_url: "https://openrouter.ai/api/v1", model: "anthropic/claude-sonnet-4.6", api_key: "${OPENROUTER_KEY}"}
+  - {type: external, name: Grok_4_3,          base_url: "https://openrouter.ai/api/v1", model: "x-ai/grok-4.3",              api_key: "${OPENROUTER_KEY}"}
+  - {type: external, name: DeepSeek_v4_flash, base_url: "https://api.deepseek.com",     model: "deepseek-v4-flash",          api_key: "${DEEPSEEK_KEY}"}
+
+top_k: 8
